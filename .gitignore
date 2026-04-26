@@ -1,0 +1,9 @@
+# Ignore common editor/temp files and local build artifacts
+.DS_Store
+*.swp
+*.swo
+*.log
+.idea/
+build/
+dist/
+tmp/
