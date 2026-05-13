@@ -2,24 +2,22 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-PROG_NAME="$(basename "$0")"
-VERSION="0.1.0"
+PROG_NAME="{{ project_name }}"
+VERSION="{{ version }}"
 
 usage() {
   cat <<'EOF'
-Usage: simple-script.sh [options]
+Usage: {{ project_namee }}.sh [options]
 
 Options:
   -h        Show this help message
   -v        Show version
-  -n NAME   Greet NAME (default: Welt)
+  -n NAME   Greet NAME (default: {{ author }})
 EOF
 }
 
 main() {
-  local name="Welt"
-
-  # POSIX getopts parsing (short options only)
+  local name="{{ author }}"
   while getopts ":hn:v" opt; do
     case "$opt" in
       h)
@@ -34,12 +32,12 @@ main() {
         name="$OPTARG"
         ;;
       \?)
-        printf "Unbekannte Option: -%s\n\n" "$OPTARG" >&2
+        printf "Unknown option: -%s\n\n" "$OPTARG" >&2
         usage
         exit 2
         ;;
-      :)
-        printf "Option -%s benötigt ein Argument.\n\n" "$OPTARG" >&2
+      :) 
+        printf "Option -%s requires an argument.\n\n" "$OPTARG" >&2
         usage
         exit 2
         ;;
@@ -47,7 +45,6 @@ main() {
   done
 
   shift $((OPTIND - 1))
-
   printf "Hallo, %s!\n" "$name"
 }
 

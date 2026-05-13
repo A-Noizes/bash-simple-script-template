@@ -1,0 +1,34 @@
+# {{porject_name}}
+
+{{description}}
+
+Files:
+- bin/simple-script.sh — the actual script
+- Makefile — simple targets: `install`, `uninstall`, `test`, `lint`, `format`
+- .gitignore, .gitattributes — Git helper files
+- LICENSE — MIT
+
+Quick start
+
+1. Run the script locally:
+
+```bash
+bash bin/{{project_name}}.sh --help
+```
+
+2. Install (copies to `/usr/local/bin`):
+
+```bash
+make install
+```
+
+3. Test (prints the version):
+
+```bash
+make test
+```
+
+Development
+
+- `make lint` runs `shellcheck` if installed.
+- `make format` formats the code with `shfmt` if available.

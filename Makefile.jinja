@@ -1,8 +1,8 @@
 .PHONY: install uninstall test lint format
 
 BINDIR ?= /usr/local/bin
-NAME = simple-script
-SRC = bin/simple-script.sh
+NAME = {{ project_name }}
+SRC = bin/{{ project_name }}.sh
 INST = $(BINDIR)/$(NAME)
 
 install:
